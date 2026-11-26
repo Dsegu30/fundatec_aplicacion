@@ -285,7 +285,6 @@ class _EspecialidadesIndustrialesPageState
           },
           borderRadius: BorderRadius.circular(radio),
           child: Container(
-            height: 178,
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(radio),
               gradient: LinearGradient(

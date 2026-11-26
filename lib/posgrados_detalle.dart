@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
@@ -10,6 +11,15 @@ import 'navegacion_glass.dart';
 import 'notificaciones.dart';
 import 'perfil.dart';
 
+String _corregirTextoPosgrado(String texto) {
+  if (!texto.codeUnits.contains(0xC3) &&
+      !texto.codeUnits.contains(0xC2) &&
+      !texto.codeUnits.contains(0xAD)) {
+    return texto;
+  }
+  return utf8.decode(latin1.encode(texto));
+}
+
 class MaestriaCalidadProfesionalPage extends StatelessWidget {
   const MaestriaCalidadProfesionalPage({super.key});
 
@@ -21,26 +31,21 @@ class MaestriaCalidadProfesionalPage extends StatelessWidget {
       modalidad: 'Modalidad Profesional',
       urlSolicitud: 'https://www.tec.ac.cr/form/calidad-profesional',
       urlInformacion: 'https://www.tec.ac.cr/maestria-calidad-profesional',
-      descripcion:
-          'Desarrollo profesional para liderar la gestión de la calidad y '
-          'la mejora continua dentro de las organizaciones.',
+      descripcion: 'Desarrollo de capacidades para analizar, investigar y generar conocimiento en gestión de la calidad.',
       areasFormacion: [
-        'Gestión de sistemas de calidad',
-        'Mejora continua',
+        'Gestión estratégica de la calidad',
+        'Pensamiento crítico',
         'Analítica de datos',
-        'Auditoría y gestión de procesos',
-        'Liderazgo de iniciativas de mejora',
+        'Investigación aplicada',
+        'Innovación y mejora',
       ],
       enfoque:
           'Gestión de la calidad, mejora de procesos y solución de problemas '
           'en las organizaciones.',
-      idealPara:
-          'Profesionales vinculados con gestión de la calidad, mejora continua, '
-          'procesos, auditoría y liderazgo de iniciativas de mejora.',
-      idealSiQueres:
-          'Liderar la mejora continua y los sistemas de gestión de calidad.',
+      idealPara: 'Profesionales vinculados con calidad, docencia, investigación y análisis, interesados en profundizar sus conocimientos y desarrollar una visión estratégica.',
+      idealSiQueres: 'Investigar y generar conocimiento nuevo en calidad.',
       imagen: 'assets/images/Maestria_Calidad_Modalidad_Profesional.png',
-      colores: [Color(0xFF0D7478), Color(0xFF075B68)],
+      colores: [Color(0xFF053460), Color(0xFF008489)],
     );
   }
 }
@@ -48,6 +53,7 @@ class MaestriaCalidadProfesionalPage extends StatelessWidget {
 class MaestriaCalidadAcademicaPage extends StatelessWidget {
   const MaestriaCalidadAcademicaPage({super.key});
 
+  // MAESTRÍA EN Calidad Modalidad Profesional//
   @override
   Widget build(BuildContext context) {
     return const PosgradoDetallePage(
@@ -56,24 +62,20 @@ class MaestriaCalidadAcademicaPage extends StatelessWidget {
       modalidad: 'Modalidad Académica',
       urlSolicitud: 'https://www.tec.ac.cr/solicitud-ingreso-maestria-calidad',
       urlInformacion: 'https://www.tec.ac.cr/maestria-calidad-academica',
-      descripcion:
-          'Desarrollo de capacidades para analizar, investigar y generar '
-          'conocimiento en gestión de la calidad.',
+      descripcion: 'Desarrollo profesional para liderar la gestión de la calidad y la mejora continua dentro de las organizaciones.',
       areasFormacion: [
         'Gestión estratégica de la calidad',
+        'Mejora continua',
         'Analítica de datos',
-        'Pensamiento crítico',
-        'Investigación aplicada',
-        'Innovación y mejora',
+        'Auditoría y gestión de procesos',
+        'Liderazgo de iniciativas de mejora',
       ],
       enfoque: 'Investigación y desarrollo de conocimiento en el campo de la calidad.',
-      idealPara:
-          'Profesionales vinculados con calidad, docencia, investigación y '
-          'análisis, interesados en profundizar sus conocimientos y desarrollar '
-          'una visión estratégica.',
-      idealSiQueres: 'Investigar y generar conocimiento nuevo en calidad.',
+      idealPara: 'Profesionales vinculados con gestión de la calidad, mejora continua, procesos, auditoría y liderazgo de iniciativas de mejora.',
+      idealSiQueres:
+          'Liderar la mejora continua y los sistemas de gestión de calidad.',
       imagen: 'assets/images/Maestria_Calidad_Modalidad_Academica.png',
-      colores: [Color(0xFF0D7478), Color(0xFF075B68)],
+      colores: [Color(0xFF053460), Color(0xFFEBAF00)],
     );
   }
 }
@@ -81,6 +83,7 @@ class MaestriaCalidadAcademicaPage extends StatelessWidget {
 class MaestriaCadenaAbastecimientoPage extends StatelessWidget {
   const MaestriaCadenaAbastecimientoPage({super.key});
 
+  // MAESTRÍA EN Cadena de Abastecimiento //
   @override
   Widget build(BuildContext context) {
     return const PosgradoDetallePage(
@@ -88,9 +91,7 @@ class MaestriaCadenaAbastecimientoPage extends StatelessWidget {
       numeroPrograma: 3,
       urlSolicitud: 'https://www.tec.ac.cr/solicitud-ingreso-maestria-cadena-abastecimiento',
       urlInformacion: 'https://www.tec.ac.cr/maestria-cadena-abastecimiento',
-      descripcion:
-          'Formación para impulsar cadenas de suministro eficientes, '
-          'innovadoras y competitivas.',
+      descripcion: 'Formación para impulsar cadenas de suministro eficientes, innovadoras y competitivas',
       areasFormacion: [
         'Planificación y gestión de la cadena',
         'Logística',
@@ -101,12 +102,10 @@ class MaestriaCadenaAbastecimientoPage extends StatelessWidget {
       enfoque:
           'Gestión de las cadenas de suministro y mejora de las operaciones '
           'logísticas, del proveedor al cliente final.',
-      idealPara:
-          'Profesionales vinculados con logística, abastecimiento, operaciones, '
-          'inventarios y gestión de la cadena de suministro.',
+      idealPara: 'Profesionales vinculados con logística, abastecimiento, operaciones, inventarios y gestión de la cadena de suministro.',
       idealSiQueres: 'Optimizar flujos, inventarios, transporte y operaciones.',
       imagen: 'assets/images/Maestria_Cadena_de_Abastecimiento.png',
-      colores: [Color(0xFF0D7478), Color(0xFF075B68)],
+      colores: [Color(0xFF053460), Color(0xFF7C3AED)],
     );
   }
 }
@@ -114,17 +113,16 @@ class MaestriaCadenaAbastecimientoPage extends StatelessWidget {
 class MaestriaSistemasModernosManufacturaPage extends StatelessWidget {
   const MaestriaSistemasModernosManufacturaPage({super.key});
 
+  //MAESTRIA DE SISTEMAS DE MANOFACTURA MODERNA//
   @override
   Widget build(BuildContext context) {
     return const PosgradoDetallePage(
       titulo: 'Maestría en Sistemas Modernos de Manufactura',
       numeroPrograma: 4,
-      urlSolicitud: 'https://www.tec.ac.cr/maestria-sistemas-modernos-manufactura/admision',
+      urlSolicitud: 'https://www.tec.ac.cr/solicitud-ingreso-maestria-sistemas-modernos-manufactura',
       urlInformacion:
           'https://www.tec.ac.cr/maestria-sistemas-modernos-manufactura',
-      descripcion:
-          'Preparación para impulsar la evolución tecnológica y productiva '
-          'de la industria.',
+      descripcion: 'Preparación para impulsar la evolución tecnológica y productiva de la industria.',
       areasFormacion: [
         'Manufactura avanzada',
         'Industria 4.0',
@@ -135,13 +133,10 @@ class MaestriaSistemasModernosManufacturaPage extends StatelessWidget {
       enfoque:
           'Sistemas de producción, tecnologías de manufactura y mejora de los '
           'procesos productivos.',
-      idealPara:
-          'Profesionales vinculados con manufactura, producción, procesos, '
-          'automatización y tecnología, interesados en impulsar la transformación '
-          'de los sistemas productivos.',
+      idealPara: 'Profesionales vinculados con manufactura, producción, procesos, automatización y tecnología, interesados en impulsar la transformación de los sistemas productivos.',
       idealSiQueres: 'Modernizar la producción e incorporar automatización.',
       imagen: 'assets/images/Maestria_Sistemas_Modernos_de_Manufactura.png',
-      colores: [Color(0xFF0D7478), Color(0xFF075B68)],
+      colores: [Color(0xFF053460), Color(0xFF4775C6)],
     );
   }
 }
@@ -160,6 +155,15 @@ class PosgradoDetallePage extends StatefulWidget {
   final String idealSiQueres;
   final String imagen;
   final List<Color> colores;
+
+  String textoVisible(String texto) {
+    if (!texto.contains('Ã') &&
+        !texto.contains('Â') &&
+        !texto.contains('\u00ad')) {
+      return texto;
+    }
+    return utf8.decode(latin1.encode(texto));
+  }
 
   const PosgradoDetallePage({
     super.key,
@@ -273,8 +277,8 @@ class _PosgradoDetallePageState extends State<PosgradoDetallePage>
     const tipo = 'programa';
 
     final nombre = widget.modalidad == null
-        ? widget.titulo
-        : '${widget.titulo} (${widget.modalidad})';
+        ? _corregirTextoPosgrado(widget.titulo)
+        : '${_corregirTextoPosgrado(widget.titulo)} (${_corregirTextoPosgrado(widget.modalidad!)})';
 
     final mensaje = agendarCita
         ? 'Hola, quisiera agendar una cita con la Coordinación de Posgrados '
@@ -532,7 +536,10 @@ class _PosgradoDetallePageState extends State<PosgradoDetallePage>
           ),
           const SizedBox(height: 17),
           for (var i = 0; i < widget.areasFormacion.length; i++) ...[
-            _areaNumerada(i + 1, widget.areasFormacion[i]),
+            _areaNumerada(
+              i + 1,
+              _corregirTextoPosgrado(widget.areasFormacion[i]),
+            ),
             if (i != widget.areasFormacion.length - 1)
               const SizedBox(height: 10),
           ],
@@ -597,7 +604,7 @@ class _PosgradoDetallePageState extends State<PosgradoDetallePage>
   Widget _tarjetaEnfoque() {
     return _tarjetaInformacion(
       titulo: 'ENFOQUE DEL PROGRAMA',
-      contenido: widget.enfoque,
+      contenido: _corregirTextoPosgrado(widget.enfoque),
       icono: Icons.track_changes_rounded,
     );
   }
@@ -605,7 +612,7 @@ class _PosgradoDetallePageState extends State<PosgradoDetallePage>
   Widget _tarjetaIdealPara() {
     return _tarjetaInformacion(
       titulo: 'IDEAL PARA',
-      contenido: widget.idealPara,
+      contenido: _corregirTextoPosgrado(widget.idealPara),
       icono: Icons.groups_outlined,
     );
   }
@@ -658,7 +665,7 @@ class _PosgradoDetallePageState extends State<PosgradoDetallePage>
                   ),
                   const SizedBox(height: 7),
                   Text(
-                    widget.idealSiQueres,
+                    _corregirTextoPosgrado(widget.idealSiQueres),
                     style: const TextStyle(
                       color: Color(0xFF12364B),
                       fontSize: 14,
@@ -815,19 +822,19 @@ class _PosgradoDetallePageState extends State<PosgradoDetallePage>
                   ],
                 );
               }
-return Row(
-  children: [
-    Expanded(child: solicitud),
-    const SizedBox(width: 10),
-    Expanded(child: informacion),
-  ],
-);
-},
-),
-],
-),
-);
-}
+              return Row(
+                children: [
+                  Expanded(child: solicitud),
+                  const SizedBox(width: 10),
+                  Expanded(child: informacion),
+                ],
+              );
+            },
+          ),
+        ],
+      ),
+    );
+  }
 
   Widget _etiquetaSolicitud(
     String texto,
@@ -1096,7 +1103,7 @@ return Row(
                         ),
                         SizedBox(height: wide ? 23 : 19),
                         Text(
-                          widget.titulo,
+                          _corregirTextoPosgrado(widget.titulo),
                           style: TextStyle(
                             color: Colors.white,
                             fontSize: wide ? 34 : 27,
@@ -1108,7 +1115,7 @@ return Row(
                         if (widget.modalidad != null) ...[
                           const SizedBox(height: 8),
                           Text(
-                            widget.modalidad!,
+                            _corregirTextoPosgrado(widget.modalidad!),
                             style: const TextStyle(
                               color: Color(0xFF69D6B0),
                               fontSize: 15,
@@ -1118,7 +1125,7 @@ return Row(
                         ],
                         SizedBox(height: wide ? 16 : 13),
                         Text(
-                          widget.descripcion,
+                          _corregirTextoPosgrado(widget.descripcion),
                           style: TextStyle(
                             color: const Color(0xFFE8F7F7),
                             fontSize: wide ? 14 : 12,
@@ -1274,7 +1281,7 @@ return Row(
                   Text(
                     'Contactá por WhatsApp para hacer consultas o agendar '
                     'una cita con la Coordinación de Posgrados y recibir '
-                    'más información sobre ${widget.titulo}.',
+                    'Más información sobre ${_corregirTextoPosgrado(widget.titulo)}.',
                     style: TextStyle(
                       color: Colors.white.withValues(alpha: 0.84),
                       fontSize: 14,

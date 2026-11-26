@@ -9,7 +9,6 @@ import 'package:fundatec/cursos_libres.dart';
 import 'package:fundatec/especialidades.dart';
 import 'package:fundatec/home.dart';
 import 'package:fundatec/licenciatura.dart';
-import 'package:fundatec/main.dart';
 import 'package:fundatec/notificaciones.dart';
 import 'package:fundatec/perfil.dart';
 import 'package:fundatec/posgrados.dart';

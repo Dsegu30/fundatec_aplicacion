@@ -84,13 +84,19 @@ class ResponsiveCardGrid extends StatelessWidget {
           builder: (context, constraints) {
             final hinge = ResponsiveLayout.verticalHinge(context);
             final screenSize = MediaQuery.sizeOf(context);
+            // A LayoutBuilder can receive an unbounded max width when this
+            // grid is placed inside another scrollable. Use the viewport in
+            // that case so column calculation never creates invalid widths.
+            final gridWidth = constraints.hasBoundedWidth
+                ? constraints.maxWidth
+                : screenSize.width;
             final suggestedColumns = ResponsiveLayout.columnsForWidth(
-              constraints.maxWidth,
+              gridWidth,
               hinge: hinge,
               threeColumnMinWidth: threeColumnMinWidth,
               twoColumnMinWidth: twoColumnMinWidth,
             );
-            final columns = math.min(maxColumns, suggestedColumns);
+            final columns = math.max(1, math.min(maxColumns, suggestedColumns));
             final horizontalSpacing = hinge == null
                 ? spacing
                 : math.max(spacing, hinge.bounds.width + 16);
@@ -98,19 +104,23 @@ class ResponsiveCardGrid extends StatelessWidget {
               screenSize.width,
               screenSize.height,
             );
+            final viewportHeight = constraints.hasBoundedHeight
+                ? constraints.maxHeight
+                : screenSize.height;
             final heightFactor = compactLandscape
                 ? 0.32
                 : columns == 1
                 ? 0.24
                 : 0.29;
-            final targetCardHeight = screenSize.height * heightFactor;
-            final maximumCardHeight = maxCardHeight ??
-                (compactLandscape ? 178.0 : 340.0);
+            final targetCardHeight = viewportHeight * heightFactor;
+            final maximumCardHeight =
+                maxCardHeight ?? (compactLandscape ? 178.0 : 340.0);
+            final minimumCardHeight = math.min(cardHeight, maximumCardHeight);
             final adaptiveCardHeight = maxCardHeight != null
-                ? targetCardHeight.clamp(cardHeight, maximumCardHeight)
+                ? targetCardHeight.clamp(minimumCardHeight, maximumCardHeight)
                 : compactLandscape
                 ? targetCardHeight.clamp(150.0, maximumCardHeight)
-                : targetCardHeight.clamp(cardHeight, maximumCardHeight);
+                : targetCardHeight.clamp(minimumCardHeight, maximumCardHeight);
             Widget buildItem(int index) => SizedBox(
               height: adaptiveCardHeight.toDouble(),
               child: itemBuilder(context, index),

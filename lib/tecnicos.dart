@@ -143,8 +143,9 @@ class _TecnicosPageState extends State<TecnicosPage> {
                               screenSize.width,
                               screenSize.height,
                             );
-                        final horizontalPadding =
-                            constraints.maxWidth < 360 ? 12.0 : 18.0;
+                        final horizontalPadding = constraints.maxWidth < 360
+                            ? 12.0
+                            : 18.0;
                         final rowSpacing = compactLandscape ? 12.0 : 18.0;
                         final verticalPadding = compactLandscape ? 10.0 : 18.0;
                         final hinge = ResponsiveLayout.verticalHinge(context);
@@ -164,9 +165,9 @@ class _TecnicosPageState extends State<TecnicosPage> {
                         final minimumCardHeight = columns == 1 ? 120.0 : 140.0;
                         final availableCardHeight =
                             (constraints.maxHeight -
-                                    verticalPadding * 2 -
-                                    rowSpacing * (rows - 1)) /
-                                rows;
+                                verticalPadding * 2 -
+                                rowSpacing * (rows - 1)) /
+                            rows;
                         final cardHeight = availableCardHeight
                             .clamp(minimumCardHeight, double.infinity)
                             .toDouble();
@@ -257,7 +258,11 @@ class _TecnicosPageState extends State<TecnicosPage> {
               ),
               child: const Row(
                 children: [
-                  Icon(Icons.engineering_outlined, color: Colors.white, size: 20),
+                  Icon(
+                    Icons.engineering_outlined,
+                    color: Colors.white,
+                    size: 20,
+                  ),
                   SizedBox(width: 10),
                   Expanded(
                     child: Text(
@@ -295,7 +300,6 @@ class _TecnicosPageState extends State<TecnicosPage> {
           },
           borderRadius: BorderRadius.circular(radio),
           child: Container(
-            height: 178,
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(radio),
               gradient: LinearGradient(

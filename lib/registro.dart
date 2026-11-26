@@ -593,94 +593,106 @@ class _RegistroPageState extends State<RegistroPage>
         return Dialog(
           backgroundColor: Colors.transparent,
           elevation: 0,
-          insetPadding: const EdgeInsets.symmetric(horizontal: 28),
-          child: ClipRRect(
-            borderRadius: BorderRadius.circular(30),
-            child: BackdropFilter(
-              filter: ui.ImageFilter.blur(sigmaX: 24, sigmaY: 24),
-              child: Container(
-                padding: const EdgeInsets.fromLTRB(25, 28, 25, 22),
-                decoration: BoxDecoration(
-                  gradient: const LinearGradient(
-                    begin: Alignment.topLeft,
-                    end: Alignment.bottomRight,
-                    colors: [
-                      Color(0xF5F7FCFF),
-                      Color(0xE4D8EAF9),
-                      Color(0xF0ECF5FF),
-                    ],
-                  ),
-                  borderRadius: BorderRadius.circular(30),
-                  border: Border.all(
-                    color: Colors.white.withValues(alpha: 0.90),
-                    width: 1.4,
-                  ),
-                  boxShadow: [
-                    BoxShadow(
-                      color: _fondoOscuro.withValues(alpha: 0.30),
-                      blurRadius: 35,
-                      offset: const Offset(0, 18),
-                    ),
-                  ],
-                ),
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Container(
-                      width: 72,
-                      height: 72,
-                      decoration: BoxDecoration(
-                        shape: BoxShape.circle,
-                        color: const Color(0xFF168568).withValues(alpha: 0.12),
-                        border: Border.all(
-                          color: const Color(0xFF168568)
-                              .withValues(alpha: 0.24),
+          insetPadding: const EdgeInsets.symmetric(
+            horizontal: 16,
+            vertical: 24,
+          ),
+          child: ConstrainedBox(
+            constraints: BoxConstraints(
+              maxWidth: 430,
+              maxHeight: MediaQuery.sizeOf(dialogContext).height * 0.86,
+            ),
+            child: SingleChildScrollView(
+              child: ClipRRect(
+                borderRadius: BorderRadius.circular(30),
+                child: BackdropFilter(
+                  filter: ui.ImageFilter.blur(sigmaX: 24, sigmaY: 24),
+                  child: Container(
+                    padding: const EdgeInsets.fromLTRB(25, 28, 25, 22),
+                    decoration: BoxDecoration(
+                      gradient: const LinearGradient(
+                        begin: Alignment.topLeft,
+                        end: Alignment.bottomRight,
+                        colors: [
+                          Color(0xF5F7FCFF),
+                          Color(0xE4D8EAF9),
+                          Color(0xF0ECF5FF),
+                        ],
+                      ),
+                      borderRadius: BorderRadius.circular(30),
+                      border: Border.all(
+                        color: Colors.white.withValues(alpha: 0.90),
+                        width: 1.4,
+                      ),
+                      boxShadow: [
+                        BoxShadow(
+                          color: _fondoOscuro.withValues(alpha: 0.30),
+                          blurRadius: 35,
+                          offset: const Offset(0, 18),
                         ),
-                      ),
-                      child: const Icon(
-                        Icons.mark_email_read_rounded,
-                        color: Color(0xFF168568),
-                        size: 38,
-                      ),
+                      ],
                     ),
-                    const SizedBox(height: 18),
-                    const Text(
-                      '¡Registro exitoso!',
-                      textAlign: TextAlign.center,
-                      style: TextStyle(
-                        color: _textoOscuro,
-                        fontSize: 22,
-                        fontWeight: FontWeight.w800,
-                      ),
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Container(
+                          width: 72,
+                          height: 72,
+                          decoration: BoxDecoration(
+                            shape: BoxShape.circle,
+                            color: const Color(0xFF168568)
+                                .withValues(alpha: 0.12),
+                            border: Border.all(
+                              color: const Color(0xFF168568)
+                                  .withValues(alpha: 0.24),
+                            ),
+                          ),
+                          child: const Icon(
+                            Icons.mark_email_read_rounded,
+                            color: Color(0xFF168568),
+                            size: 38,
+                          ),
+                        ),
+                        const SizedBox(height: 18),
+                        const Text(
+                          '¡Registro exitoso!',
+                          textAlign: TextAlign.center,
+                          style: TextStyle(
+                            color: _textoOscuro,
+                            fontSize: 22,
+                            fontWeight: FontWeight.w800,
+                          ),
+                        ),
+                        const SizedBox(height: 12),
+                        Text(
+                          biometriaGuardada
+                              ? 'Tu cuenta de TEC Móvil se creó correctamente.\n\n'
+                                    'Te enviamos un correo para verificar tu dirección. '
+                                    'Revisá tu bandeja de entrada y la carpeta de spam.\n\n'
+                                    'Presioná CONFIRMAR para continuar al inicio de sesión.'
+                              : 'Tu cuenta se creó correctamente, pero no se pudo '
+                                    'guardar el acceso biométrico.\n\n'
+                                    'Te enviamos un correo para verificar tu dirección. '
+                                    'Revisá tu bandeja de entrada y la carpeta de spam.\n\n'
+                                    'Presioná CONFIRMAR para continuar al inicio de sesión.',
+                          textAlign: TextAlign.center,
+                          style: const TextStyle(
+                            color: _textoSecundario,
+                            fontSize: 13,
+                            height: 1.55,
+                          ),
+                        ),
+                        const SizedBox(height: 24),
+                        _botonVidrio(
+                          texto: 'CONFIRMAR',
+                          icono: Icons.check_circle_outline_rounded,
+                          onTap: () {
+                            Navigator.of(dialogContext).pop();
+                          },
+                        ),
+                      ],
                     ),
-                    const SizedBox(height: 12),
-                    Text(
-                      biometriaGuardada
-                          ? 'Tu cuenta de TEC Móvil se creó correctamente.\n\n'
-                                'Te enviamos un correo para verificar tu dirección. '
-                                'Revisá tu bandeja de entrada y la carpeta de spam.\n\n'
-                                'Presioná CONFIRMAR para continuar al inicio de sesión.'
-                          : 'Tu cuenta se creó correctamente, pero no se pudo '
-                                'guardar el acceso biométrico.\n\n'
-                                'Te enviamos un correo para verificar tu dirección. '
-                                'Revisá tu bandeja de entrada y la carpeta de spam.\n\n'
-                                'Presioná CONFIRMAR para continuar al inicio de sesión.',
-                      textAlign: TextAlign.center,
-                      style: const TextStyle(
-                        color: _textoSecundario,
-                        fontSize: 13,
-                        height: 1.55,
-                      ),
-                    ),
-                    const SizedBox(height: 24),
-                    _botonVidrio(
-                      texto: 'CONFIRMAR',
-                      icono: Icons.check_circle_outline_rounded,
-                      onTap: () {
-                        Navigator.of(dialogContext).pop();
-                      },
-                    ),
-                  ],
+                  ),
                 ),
               ),
             ),
@@ -725,90 +737,101 @@ class _RegistroPageState extends State<RegistroPage>
         return Dialog(
           backgroundColor: Colors.transparent,
           elevation: 0,
-          insetPadding: const EdgeInsets.symmetric(horizontal: 28),
-          child: ClipRRect(
-            borderRadius: BorderRadius.circular(30),
-            child: BackdropFilter(
-              filter: ui.ImageFilter.blur(sigmaX: 24, sigmaY: 24),
-              child: Container(
-                padding: const EdgeInsets.fromLTRB(25, 28, 25, 22),
-                decoration: BoxDecoration(
-                  gradient: const LinearGradient(
-                    begin: Alignment.topLeft,
-                    end: Alignment.bottomRight,
-                    colors: [
-                      Color(0xF5F7FCFF),
-                      Color(0xE4D8EAF9),
-                      Color(0xF0ECF5FF),
-                    ],
-                  ),
-                  borderRadius: BorderRadius.circular(30),
-                  border: Border.all(
-                    color: Colors.white.withValues(alpha: 0.90),
-                    width: 1.4,
-                  ),
-                  boxShadow: [
-                    BoxShadow(
-                      color: _fondoOscuro.withValues(alpha: 0.30),
-                      blurRadius: 35,
-                      offset: const Offset(0, 18),
-                    ),
-                  ],
-                ),
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Container(
-                      width: 72,
-                      height: 72,
-                      decoration: BoxDecoration(
-                        shape: BoxShape.circle,
-                        color: color.withValues(alpha: 0.12),
-                        border: Border.all(
-                          color: color.withValues(alpha: 0.24),
+          insetPadding: const EdgeInsets.symmetric(
+            horizontal: 16,
+            vertical: 24,
+          ),
+          child: ConstrainedBox(
+            constraints: BoxConstraints(
+              maxWidth: 430,
+              maxHeight: MediaQuery.sizeOf(dialogContext).height * 0.86,
+            ),
+            child: SingleChildScrollView(
+              child: ClipRRect(
+                borderRadius: BorderRadius.circular(30),
+                child: BackdropFilter(
+                  filter: ui.ImageFilter.blur(sigmaX: 24, sigmaY: 24),
+                  child: Container(
+                    padding: const EdgeInsets.fromLTRB(25, 28, 25, 22),
+                    decoration: BoxDecoration(
+                      gradient: const LinearGradient(
+                        begin: Alignment.topLeft,
+                        end: Alignment.bottomRight,
+                        colors: [
+                          Color(0xF5F7FCFF),
+                          Color(0xE4D8EAF9),
+                          Color(0xF0ECF5FF),
+                        ],
+                      ),
+                      borderRadius: BorderRadius.circular(30),
+                      border: Border.all(
+                        color: Colors.white.withValues(alpha: 0.90),
+                        width: 1.4,
+                      ),
+                      boxShadow: [
+                        BoxShadow(
+                          color: _fondoOscuro.withValues(alpha: 0.30),
+                          blurRadius: 35,
+                          offset: const Offset(0, 18),
                         ),
-                      ),
-                      child: Icon(
-                        esExito
-                            ? Icons.check_circle_rounded
-                            : esError
-                            ? Icons.info_rounded
-                            : Icons.fingerprint_rounded,
-                        color: color,
-                        size: 38,
-                      ),
+                      ],
                     ),
-                    const SizedBox(height: 18),
-                    Text(
-                      esExito
-                          ? '¡Todo listo!'
-                          : esError
-                          ? 'Revisa esta información'
-                          : 'Aviso de TEC Móvil',
-                      textAlign: TextAlign.center,
-                      style: const TextStyle(
-                        color: _textoOscuro,
-                        fontSize: 21,
-                        fontWeight: FontWeight.w800,
-                      ),
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Container(
+                          width: 72,
+                          height: 72,
+                          decoration: BoxDecoration(
+                            shape: BoxShape.circle,
+                            color: color.withValues(alpha: 0.12),
+                            border: Border.all(
+                              color: color.withValues(alpha: 0.24),
+                            ),
+                          ),
+                          child: Icon(
+                            esExito
+                                ? Icons.check_circle_rounded
+                                : esError
+                                ? Icons.info_rounded
+                                : Icons.fingerprint_rounded,
+                            color: color,
+                            size: 38,
+                          ),
+                        ),
+                        const SizedBox(height: 18),
+                        Text(
+                          esExito
+                              ? '¡Todo listo!'
+                              : esError
+                              ? 'Revisa esta información'
+                              : 'Aviso de TEC Móvil',
+                          textAlign: TextAlign.center,
+                          style: const TextStyle(
+                            color: _textoOscuro,
+                            fontSize: 21,
+                            fontWeight: FontWeight.w800,
+                          ),
+                        ),
+                        const SizedBox(height: 10),
+                        Text(
+                          mensaje,
+                          textAlign: TextAlign.center,
+                          style: const TextStyle(
+                            color: _textoSecundario,
+                            fontSize: 13,
+                            height: 1.55,
+                          ),
+                        ),
+                        const SizedBox(height: 23),
+                        _botonVidrio(
+                          texto: 'ENTENDIDO',
+                          icono: Icons.check_rounded,
+                          onTap: () => Navigator.of(dialogContext).pop(),
+                        ),
+                      ],
                     ),
-                    const SizedBox(height: 10),
-                    Text(
-                      mensaje,
-                      textAlign: TextAlign.center,
-                      style: const TextStyle(
-                        color: _textoSecundario,
-                        fontSize: 13,
-                        height: 1.55,
-                      ),
-                    ),
-                    const SizedBox(height: 23),
-                    _botonVidrio(
-                      texto: 'ENTENDIDO',
-                      icono: Icons.check_rounded,
-                      onTap: () => Navigator.of(dialogContext).pop(),
-                    ),
-                  ],
+                  ),
                 ),
               ),
             ),

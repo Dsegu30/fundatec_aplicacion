@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
@@ -10,6 +11,33 @@ import 'notificaciones.dart';
 import 'perfil.dart';
 import 'posgrados_detalle.dart';
 import 'responsive_layout.dart';
+
+String _corregirTextoPosgrados(String texto) {
+  if (!texto.codeUnits.contains(0xC3) &&
+      !texto.codeUnits.contains(0xC2) &&
+      !texto.codeUnits.contains(0xAD)) {
+    return texto;
+  }
+  return utf8.decode(latin1.encode(texto));
+}
+
+String _normalizarTextoPosgrados(String texto) {
+  texto = texto
+      .replaceAll(String.fromCharCode(0x192), String.fromCharCode(0xAD))
+      .replaceAll(String.fromCharCode(0x201A), String.fromCharCode(0xA9));
+  if (!texto.codeUnits.contains(0x192)) {
+    texto = _corregirTextoPosgrados(texto);
+  }
+  for (var intento = 0; intento < 2; intento++) {
+    if (!texto.codeUnits.contains(0xC3) &&
+        !texto.codeUnits.contains(0xC2) &&
+        !texto.codeUnits.contains(0xAD)) {
+      break;
+    }
+    texto = utf8.decode(latin1.encode(texto));
+  }
+  return texto;
+}
 
 class PosgradosPage extends StatefulWidget {
   const PosgradosPage({super.key});
@@ -24,40 +52,45 @@ class _PosgradosPageState extends State<PosgradosPage> {
 
   int selectedIndex = 0;
 
+  String _textoVisible(String texto) {
+    if (!texto.contains('Ã') &&
+        !texto.contains('Â') &&
+        !texto.contains('\u00ad')) {
+      return texto;
+    }
+    return utf8.decode(latin1.encode(texto));
+  }
+
   final List<_PosgradoData> posgrados = const [
     _PosgradoData(
       titulo: 'Maestría en Calidad Académica',
-      descripcion:
-          'Diseña modelos, instrumentos y estrategias para fortalecer la calidad y evaluación de las organizaciones.',
+      descripcion: 'Diseña modelos, instrumentos y estrategias para fortalecer la calidad y evaluación de las organizaciones.',
       icono: Icons.school_outlined,
-      colores: [Color(0xFF17375E), Color(0xFF3977B8)],
-      imagen: 'assets/images/Maestria_Calidad_Modalidad_Academica.png',
-      programa: _TipoPosgrado.calidadAcademica,
-    ),
-    _PosgradoData(
-      titulo: 'Maestría en Calidad Profesional',
-      descripcion:
-          'Transforma la gestión de la calidad en resultados concretos y mejora continua para las organizaciones.',
-      icono: Icons.fact_check_outlined,
-      colores: [Color(0xFF162D3D), Color(0xFF247B87)],
+      colores: [Color(0xFF053460), Color(0xFF008489)],
       imagen: 'assets/images/Maestria_Calidad_Modalidad_Profesional.png',
       programa: _TipoPosgrado.calidadProfesional,
     ),
     _PosgradoData(
+      titulo: 'Maestría en Calidad Profesional',
+      descripcion: 'Transforma la gestión de la calidad en resultados concretos y mejora continua para las organizaciones.',
+      icono: Icons.fact_check_outlined,
+      colores: [Color(0xFF053460), Color(0xFFEBAF00)],
+      imagen: 'assets/images/Maestria_Calidad_Modalidad_Academica.png',
+      programa: _TipoPosgrado.calidadAcademica,
+    ),
+    _PosgradoData(
       titulo: 'Maestría en Cadena de Abastecimiento',
-      descripcion:
-          'Especialízate en logística, planificación y gestión eficiente de las cadenas de suministro.',
+      descripcion: 'Especialízate en logística, planificación y gestión eficiente de las cadenas de suministro.',
       icono: Icons.local_shipping_outlined,
-      colores: [Color(0xFF182848), Color(0xFF315C91)],
+      colores: [Color(0xFF053460), Color(0xFF7C3AED)],
       imagen: 'assets/images/Maestria_Cadena_de_Abastecimiento.png',
       programa: _TipoPosgrado.cadenaAbastecimiento,
     ),
     _PosgradoData(
       titulo: 'Maestría en Sistemas Modernos de Manufactura',
-      descripcion:
-          'Aprende sobre tecnologías modernas, automatización y optimización de procesos de manufactura.',
+      descripcion: 'Aprende sobre tecnologías modernas, automatización y optimización de procesos de manufactura.',
       icono: Icons.precision_manufacturing_outlined,
-      colores: [Color(0xFF162D3D), Color(0xFF247B87)],
+      colores: [Color(0xFF053460), Color(0xFF4775C6)],
       imagen: 'assets/images/Maestria_Sistemas_Modernos_de_Manufactura.png',
       programa: _TipoPosgrado.sistemasModernosManufactura,
     ),
@@ -65,8 +98,7 @@ class _PosgradosPageState extends State<PosgradosPage> {
 
   Widget _detalleDe(_PosgradoData posgrado) {
     return switch (posgrado.programa) {
-      _TipoPosgrado.calidadAcademica =>
-        const MaestriaCalidadAcademicaPage(),
+      _TipoPosgrado.calidadAcademica => const MaestriaCalidadAcademicaPage(),
       _TipoPosgrado.calidadProfesional =>
         const MaestriaCalidadProfesionalPage(),
       _TipoPosgrado.cadenaAbastecimiento =>
@@ -147,18 +179,15 @@ class _PosgradosPageState extends State<PosgradosPage> {
       builder: (context) {
         final size = MediaQuery.sizeOf(context);
 
-        final compactLandscape =
-            size.width > size.height && size.height < 600;
+        final compactLandscape = size.width > size.height && size.height < 600;
 
         final horizontalInset = size.width < 360 ? 14.0 : 20.0;
 
         final hinge = ResponsiveLayout.verticalHinge(context);
 
-        final availableGridWidth =
-            size.width - horizontalInset * 2;
+        final availableGridWidth = size.width - horizontalInset * 2;
 
-        final columns =
-            hinge != null || availableGridWidth >= 720 ? 2 : 1;
+        final columns = hinge != null || availableGridWidth >= 720 ? 2 : 1;
 
         final rowCount = (posgrados.length / columns).ceil();
 
@@ -169,8 +198,7 @@ class _PosgradosPageState extends State<PosgradosPage> {
         final gridBottomInset = compactLandscape ? 12.0 : 16.0;
 
         final textScale = MediaQuery.textScalerOf(context).scale(1);
-        final minimumCardHeight =
-            (columns == 1 ? 135.0 : 150.0) * textScale;
+        final minimumCardHeight = (columns == 1 ? 135.0 : 150.0) * textScale;
 
         return Scaffold(
           backgroundColor: Theme.of(context).scaffoldBackgroundColor,
@@ -192,10 +220,12 @@ class _PosgradosPageState extends State<PosgradosPage> {
                               gridBottomInset -
                               rowSpacing * (rowCount - 1);
 
-                          final cardHeight = math.max(
-                            minimumCardHeight,
-                            availableCardSpace / rowCount,
-                          ).toDouble();
+                          final cardHeight = math
+                              .max(
+                                minimumCardHeight,
+                                availableCardSpace / rowCount,
+                              )
+                              .toDouble();
 
                           return SingleChildScrollView(
                             physics: const BouncingScrollPhysics(),
@@ -247,11 +277,7 @@ class _PosgradosPageState extends State<PosgradosPage> {
         gradient: LinearGradient(
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
-          colors: [
-            primaryNavy,
-            deepBlue,
-            Color(0xFF1B3C73),
-          ],
+          colors: [primaryNavy, deepBlue, Color(0xFF1B3C73)],
         ),
         borderRadius: BorderRadius.only(
           bottomLeft: Radius.circular(30),
@@ -267,7 +293,7 @@ class _PosgradosPageState extends State<PosgradosPage> {
           ),
 
           const Text(
-            'Posgrados',
+            'Posgrados TEC',
             style: TextStyle(
               color: Colors.white,
               fontSize: 25,
@@ -279,12 +305,16 @@ class _PosgradosPageState extends State<PosgradosPage> {
           const SizedBox(height: 6),
 
           const Text(
-            'Descubre nuevas oportunidades para especializarte y avanzar profesionalmente.',
-            style: TextStyle(
-              color: Colors.white70,
-              fontSize: 13,
-              height: 1.4,
-            ),
+            'Una formación que amplía sus oportunidades profesionales\n'
+            'Nuestros cuatro programas de maestría abarcan áreas estratégicas '
+            'para el desarrollo y la transformación de las organizaciones.',
+            style: TextStyle(color: Colors.transparent, fontSize: 0, height: 0),
+          ),
+          const Text(
+            'Una formaci\u00f3n que ampl\u00eda sus oportunidades profesionales\n'
+            'Nuestros cuatro programas de maestr\u00eda abarcan \u00e1reas estrat\u00e9gicas '
+            'para el desarrollo y la transformaci\u00f3n de las organizaciones.',
+            style: TextStyle(color: Colors.white70, fontSize: 13, height: 1.4),
           ),
         ],
       ),
@@ -293,6 +323,17 @@ class _PosgradosPageState extends State<PosgradosPage> {
 
   Widget _construirTarjeta(_PosgradoData posgrado) {
     const radio = 25.0;
+    final titulo = _textoVisible(posgrado.titulo);
+    final icono = switch (posgrado.programa) {
+      _TipoPosgrado.calidadProfesional => Icons.fact_check_outlined,
+      _TipoPosgrado.calidadAcademica => Icons.school_outlined,
+      _ => posgrado.icono,
+    };
+    final descripcion = switch (posgrado.programa) {
+      _TipoPosgrado.calidadProfesional => 'Transforma la gestiÃ³n de la calidad en resultados concretos y mejora continua para las organizaciones.',
+      _TipoPosgrado.calidadAcademica => 'DiseÃ±a modelos, instrumentos y estrategias para fortalecer la calidad y evaluaciÃ³n de las organizaciones.',
+      _ => _textoVisible(posgrado.descripcion),
+    };
 
     return GelPress(
       child: Material(
@@ -302,11 +343,8 @@ class _PosgradosPageState extends State<PosgradosPage> {
           onTap: () {
             HapticFeedback.selectionClick();
 
-            Navigator.of(context).push(
-              appPageRoute<void>(
-                builder: (_) => _detalleDe(posgrado),
-              ),
-            );
+            Navigator.of(context)
+                .push(appPageRoute<void>(builder: (_) => _detalleDe(posgrado)));
           },
           borderRadius: BorderRadius.circular(radio),
           child: Container(
@@ -405,12 +443,7 @@ class _PosgradosPageState extends State<PosgradosPage> {
 
                   // Texto e icono.
                   Padding(
-                    padding: const EdgeInsets.fromLTRB(
-                      14,
-                      10,
-                      45,
-                      10,
-                    ),
+                    padding: const EdgeInsets.fromLTRB(14, 10, 45, 10),
                     child: Row(
                       children: [
                         Container(
@@ -423,11 +456,7 @@ class _PosgradosPageState extends State<PosgradosPage> {
                               color: Colors.white.withValues(alpha: 0.3),
                             ),
                           ),
-                          child: Icon(
-                            posgrado.icono,
-                            color: Colors.white,
-                            size: 24,
-                          ),
+                          child: Icon(icono, color: Colors.white, size: 24),
                         ),
 
                         const SizedBox(width: 11),
@@ -438,7 +467,7 @@ class _PosgradosPageState extends State<PosgradosPage> {
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [
                               Text(
-                                posgrado.titulo,
+                                _normalizarTextoPosgrados(titulo),
                                 maxLines: 2,
                                 overflow: TextOverflow.ellipsis,
                                 style: const TextStyle(
@@ -452,7 +481,7 @@ class _PosgradosPageState extends State<PosgradosPage> {
                               const SizedBox(height: 5),
 
                               Text(
-                                posgrado.descripcion,
+                                _normalizarTextoPosgrados(descripcion),
                                 maxLines: 3,
                                 overflow: TextOverflow.ellipsis,
                                 style: const TextStyle(

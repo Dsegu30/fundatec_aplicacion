@@ -581,7 +581,7 @@ class NoticiasPage extends StatelessWidget {
                     width: double.infinity,
                     height: 175,
                     fit: BoxFit.cover,
-                    errorBuilder: (_, __, ___) {
+                    errorBuilder: (_, _, _) {
                       return _imagePlaceholder(context);
                     },
                   )
@@ -851,7 +851,7 @@ class NoticiaDetallePage extends StatelessWidget {
                                     : Image.network(
                                         imagenUrl,
                                         fit: BoxFit.cover,
-                                        errorBuilder: (_, __, ___) =>
+                                        errorBuilder: (_, _, _) =>
                                             _imagePlaceholder(),
                                       ),
                               ),
